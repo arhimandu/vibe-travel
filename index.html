@@ -18,11 +18,14 @@
     --ticket-ink:#22303F;
     --ticket-soft:#7A8697;
     --ticket-line:#D8D4C8;
+    --good:#3E9B7A;
+    --warn:#C77420;
     --bar-flight:#2B5DA8;
     --bar-stay:#4E7FC4;
     --bar-food:#D64541;
     --bar-move:#E0904F;
     --bar-play:#3E9B7A;
+    --bar-etc:#8A93A6;
     --chip-on:#1B2A3C;
     --chip-on-text:#FFFFFF;
   }
@@ -35,6 +38,8 @@
       --line:#314052;
       --panel:#1C2735;
       --accent:#7FA8E0;
+      --good:#5BBF9B;
+      --warn:#E09A4F;
       --chip-on:#E8EDF3;
       --chip-on-text:#141C27;
     }
@@ -47,6 +52,8 @@
     --line:#314052;
     --panel:#1C2735;
     --accent:#7FA8E0;
+    --good:#5BBF9B;
+    --warn:#E09A4F;
     --chip-on:#E8EDF3;
     --chip-on-text:#141C27;
   }
@@ -61,123 +68,127 @@
   }
   .mono{font-family:ui-monospace,"SF Mono","Cascadia Mono","Consolas",monospace}
 
-  .airmail{
-    height:10px;
-    background:repeating-linear-gradient(-45deg,
-      var(--mail-red) 0 14px, #FDFDFB 14px 26px, var(--mail-blue) 26px 40px, #FDFDFB 40px 52px);
-  }
-  .wrap{max-width:1060px;margin:0 auto;padding:28px 20px 64px}
+  .airmail{height:10px;background:repeating-linear-gradient(-45deg,
+    var(--mail-red) 0 14px, #FDFDFB 14px 26px, var(--mail-blue) 26px 40px, #FDFDFB 40px 52px)}
+  .wrap{max-width:820px;margin:0 auto;padding:28px 20px 64px}
 
-  header.site{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+  header.site{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:4px}
   .logo{display:flex;align-items:baseline;gap:10px}
   .logo .kr{font-size:26px;font-weight:800;letter-spacing:-.5px}
   .logo .en{font-size:11px;letter-spacing:.28em;color:var(--ink-soft);text-transform:uppercase}
   .tagline{font-size:13px;color:var(--ink-soft)}
-  .intro{max-width:62ch;font-size:14.5px;color:var(--ink-soft);margin:2px 0 26px}
-  .intro strong{color:var(--ink);font-weight:700}
 
-  .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:22px;align-items:start}
-  @media (max-width:860px){.grid{grid-template-columns:1fr}}
+  .steps{display:flex;gap:6px;margin:20px 0 22px}
+  .steps span{
+    flex:1;text-align:center;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    padding:8px 4px;border-top:3px solid var(--line);color:var(--ink-soft);
+  }
+  .steps span.on{border-top-color:var(--mail-red);color:var(--ink);font-weight:700}
+  .steps span.done{border-top-color:var(--accent)}
 
-  .panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:20px 20px 24px}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:22px 22px 26px}
   .field{margin-bottom:20px}
   .field:last-child{margin-bottom:0}
   .label{display:flex;justify-content:space-between;align-items:baseline;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:9px}
   .label .val{font-size:13px;letter-spacing:0;color:var(--ink);font-weight:700}
+  .hint{font-size:12px;color:var(--ink-soft);margin-top:6px}
 
-  select{
+  select,input[type=month],input[type=number]{
     width:100%;padding:11px 12px;font-size:15px;font-weight:600;color:var(--ink);
     background:var(--bg);border:1px solid var(--line);border-radius:5px;font-family:inherit;
   }
   select:focus,input:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-
   input[type=range]{width:100%;accent-color:var(--accent);margin:4px 0 0}
   .range-ends{display:flex;justify-content:space-between;font-size:11px;color:var(--ink-soft);margin-top:2px}
 
-  .seg{display:flex;gap:8px}
+  .seg{display:flex;gap:8px;flex-wrap:wrap}
   .seg button{
-    flex:1;padding:9px 4px;font-size:14px;font-weight:600;font-family:inherit;
+    flex:1;min-width:70px;padding:9px 6px;font-size:14px;font-weight:600;font-family:inherit;
     background:var(--bg);color:var(--ink-soft);border:1px solid var(--line);border-radius:5px;cursor:pointer;
   }
   .seg button[aria-pressed="true"]{background:var(--chip-on);color:var(--chip-on-text);border-color:var(--chip-on)}
 
-  .vibes{display:flex;flex-direction:column;gap:8px}
-  .vibes button{
-    text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:5px;
-    background:var(--bg);cursor:pointer;font-family:inherit;color:var(--ink);
-    display:flex;justify-content:space-between;align-items:center;gap:10px;
-  }
-  .vibes .vt{font-size:15px;font-weight:700}
-  .vibes .vd{font-size:12.5px;color:var(--ink-soft);margin-top:2px}
-  .vibes .tick{font-size:11px;letter-spacing:.14em;color:var(--ink-soft);white-space:nowrap}
-  .vibes button[aria-pressed="true"]{border-color:var(--accent);background:var(--panel);box-shadow:inset 0 0 0 1px var(--accent)}
-  .vibes button[aria-pressed="true"] .tick{color:var(--accent);font-weight:700}
+  .acct-extra{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  @media (max-width:520px){.acct-extra{grid-template-columns:1fr}}
 
-  /* ---------- ticket ---------- */
-  .ticket{
-    background:var(--ticket);color:var(--ticket-ink);
-    border:1px solid var(--ticket-line);border-radius:8px;
-    box-shadow:0 10px 30px rgba(15,25,40,.14);
-    overflow:hidden;position:relative;
+  .btnrow{display:flex;gap:10px;margin-top:24px}
+  .btn{
+    flex:1;padding:14px;font-size:16px;font-weight:800;font-family:inherit;border-radius:5px;cursor:pointer;
+    border:1px solid var(--line);background:var(--bg);color:var(--ink);
   }
-  .t-head{
-    display:flex;justify-content:space-between;align-items:center;
-    padding:12px 18px;border-bottom:1px solid var(--ticket-line);
-    font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ticket-soft);
+  .btn.primary{background:var(--mail-red);border-color:var(--mail-red);color:#fff;letter-spacing:.02em}
+  .btn.ghost{flex:0 0 auto;padding:14px 18px}
+
+  /* step2 item cards */
+  .items{display:flex;flex-direction:column;gap:14px}
+  .item{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px 18px}
+  .item .ihead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:4px}
+  .item .no{font-size:10.5px;letter-spacing:.18em;color:var(--mail-blue);font-weight:800}
+  .item h3{margin:0;font-size:16px;font-weight:800}
+  .item .idesc{font-size:12.5px;color:var(--ink-soft);margin:2px 0 10px}
+  .opts{display:flex;gap:8px;flex-wrap:wrap}
+  .opts button{
+    flex:1;min-width:110px;padding:10px 8px;font-family:inherit;cursor:pointer;text-align:center;
+    background:var(--bg);border:1px solid var(--line);border-radius:5px;color:var(--ink);
   }
+  .opts button .on1{display:block;font-size:13px;font-weight:700;color:var(--ink-soft)}
+  .opts button .on2{display:block;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;margin-top:2px}
+  .opts button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
+  .opts button[aria-pressed="true"] .on1{color:var(--accent)}
+  .fixedamt{display:flex;justify-content:space-between;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:10px 14px;font-size:14px}
+  .fixedamt b{font-variant-numeric:tabular-nums;font-size:15px}
+  .subbar{
+    position:sticky;bottom:0;margin-top:16px;background:var(--panel);border:1px solid var(--line);
+    border-radius:6px;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;
+    box-shadow:0 -6px 18px rgba(15,25,40,.08);font-size:14px;
+  }
+  .subbar b{font-size:18px;font-variant-numeric:tabular-nums}
+
+  /* ticket */
+  .ticket{background:var(--ticket);color:var(--ticket-ink);border:1px solid var(--ticket-line);border-radius:8px;
+    box-shadow:0 10px 30px rgba(15,25,40,.14);overflow:hidden;position:relative}
+  .t-head{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:1px solid var(--ticket-line);
+    font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ticket-soft)}
   .t-head .brand{color:var(--mail-red);font-weight:800}
   .t-route{display:flex;align-items:center;justify-content:space-between;padding:20px 22px 6px;gap:12px}
-  .code{font-size:40px;font-weight:700;letter-spacing:.02em;line-height:1}
-  .code small{display:block;font-size:11.5px;letter-spacing:.06em;color:var(--ticket-soft);font-family:"Pretendard","Malgun Gothic",sans-serif;font-weight:600;margin-top:6px}
+  .code{font-size:38px;font-weight:700;line-height:1}
+  .code small{display:block;font-size:11.5px;color:var(--ticket-soft);font-family:"Pretendard","Malgun Gothic",sans-serif;font-weight:600;margin-top:6px}
   .path{flex:1;display:flex;align-items:center;gap:6px;color:var(--ticket-soft)}
   .path .ln{flex:1;border-top:1.5px dashed var(--ticket-line)}
-  .path .plane{font-size:15px;transform:rotate(0deg)}
-  .t-meta{display:flex;gap:26px;padding:10px 22px 16px;font-size:12px;color:var(--ticket-soft);flex-wrap:wrap}
+  .t-meta{display:flex;gap:24px;padding:10px 22px 16px;font-size:12px;color:var(--ticket-soft);flex-wrap:wrap}
   .t-meta b{display:block;color:var(--ticket-ink);font-size:14px;font-weight:700}
-
-  .t-total{
-    padding:18px 22px;border-top:1px dashed var(--ticket-line);position:relative;
-  }
-  .t-total::before,.t-total::after{
-    content:"";position:absolute;top:-9px;width:18px;height:18px;border-radius:50%;
-    background:var(--bg);border:1px solid var(--ticket-line);
-  }
+  .t-total{padding:18px 22px;border-top:1px dashed var(--ticket-line);position:relative}
+  .t-total::before,.t-total::after{content:"";position:absolute;top:-9px;width:18px;height:18px;border-radius:50%;
+    background:var(--bg);border:1px solid var(--ticket-line)}
   .t-total::before{left:-10px}
   .t-total::after{right:-10px}
   .t-total .cap{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ticket-soft)}
-  .big{font-size:clamp(30px,5.4vw,44px);font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums;margin:2px 0 0}
-  .big .unit{font-size:.5em;font-weight:600;color:var(--ticket-soft);letter-spacing:0}
+  .big{font-size:clamp(28px,5.2vw,42px);font-weight:700;font-variant-numeric:tabular-nums;margin:2px 0 0}
+  .big .unit{font-size:.5em;font-weight:600;color:var(--ticket-soft)}
   .perday{font-size:13px;color:var(--ticket-soft);margin-top:4px}
   .perday b{color:var(--ticket-ink)}
-
-  .t-break{padding:6px 22px 18px}
-  .row{display:grid;grid-template-columns:82px 1fr 88px;align-items:center;gap:12px;padding:7px 0;font-size:13.5px}
+  .t-break{padding:6px 22px 12px}
+  .row{display:grid;grid-template-columns:110px 1fr 92px;align-items:center;gap:12px;padding:6px 0;font-size:13px}
   .row .amt{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
-  .bar{height:9px;border-radius:2px;background:var(--ticket-line);overflow:hidden}
-  .bar i{display:block;height:100%;border-radius:2px;transition:width .45s cubic-bezier(.2,.8,.2,1)}
-  .r-flight .bar i{background:var(--bar-flight)}
-  .r-stay .bar i{background:var(--bar-stay)}
-  .r-food .bar i{background:var(--bar-food)}
-  .r-move .bar i{background:var(--bar-move)}
-  .r-play .bar i{background:var(--bar-play)}
   .row .k{color:var(--ticket-soft);font-weight:600}
+  .bar{height:8px;border-radius:2px;background:var(--ticket-line);overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:2px;transition:width .45s cubic-bezier(.2,.8,.2,1)}
+  .peaknote{margin:0 22px 14px;font-size:12px;color:var(--warn);font-weight:600}
 
-  .t-vibe{
-    margin:0 22px 20px;padding:12px 14px;border:1px dashed var(--ticket-line);border-radius:5px;
-    font-size:13.5px;color:var(--ticket-ink);background:rgba(43,93,168,.05);
-  }
-  .t-vibe .vc{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mail-blue);font-weight:700;display:block;margin-bottom:3px}
-
-  .stamp{
-    position:absolute;top:52px;right:34%;width:74px;height:74px;border-radius:50%;
-    border:2px solid var(--mail-red);color:var(--mail-red);opacity:.55;
-    display:flex;align-items:center;justify-content:center;text-align:center;
-    font-size:9.5px;letter-spacing:.14em;font-weight:800;transform:rotate(-12deg);
-    text-transform:uppercase;pointer-events:none;
-  }
+  .plan{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:20px 22px;margin-top:18px}
+  .plan h3{margin:0 0 4px;font-size:16px;font-weight:800}
+  .plan .cap2{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
+  .plan .headline{font-size:22px;font-weight:800;margin:8px 0 4px;font-variant-numeric:tabular-nums}
+  .plan .headline.ok{color:var(--good)}
+  .plan .headline.no{color:var(--warn)}
+  .plan p{margin:4px 0;font-size:14px}
+  .plan .sub{color:var(--ink-soft);font-size:13px}
+  .meter{height:10px;border-radius:5px;background:var(--bg-soft);border:1px solid var(--line);overflow:hidden;margin:12px 0 6px}
+  .meter i{display:block;height:100%;background:var(--good)}
 
   .note{font-size:12px;color:var(--ink-soft);margin-top:14px;max-width:70ch}
   footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-soft);display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+  .hidden{display:none}
   @media (prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>
 
@@ -187,211 +198,465 @@
     <div class="logo"><span class="kr">바이브 트래블</span><span class="en">Vibe Travel</span></div>
     <div class="tagline">막연한 꿈을, 실행 가능한 숫자로.</div>
   </header>
-  <p class="intro">시간 OK, 계획 OK. 근데 <strong>돈은 얼마나 들까?</strong> 목적지·기간·여행 스타일만 고르면
-  왕복 항공권, 숙박, 현지 물가 기준 식비, 교통, 액티비티까지 — 대충 이 정도 든다는 감을 잡아드립니다.</p>
 
-  <div class="grid">
-    <section class="panel" aria-label="여행 조건 입력">
-      <div class="field">
-        <div class="label"><span>어디로?</span></div>
-        <select id="dest" aria-label="목적지 선택"></select>
+  <nav class="steps" aria-label="진행 단계">
+    <span id="st1" class="on">01 · 조건 정하기</span>
+    <span id="st2">02 · 경비 항목</span>
+    <span id="st3">03 · 결과 &amp; 저축 플랜</span>
+  </nav>
+
+  <!-- ================= STEP 1 ================= -->
+  <section id="page1" class="panel" aria-label="조건 정하기">
+    <div class="field">
+      <div class="label"><span>가고 싶은 나라</span></div>
+      <select id="dest" aria-label="목적지 선택"></select>
+    </div>
+
+    <div class="field">
+      <div class="label"><span>방문 시기</span><span class="val" id="seasonBadge"></span></div>
+      <input type="month" id="ym" aria-label="방문 시기">
+      <p class="hint" id="ymHint"></p>
+    </div>
+
+    <div class="field">
+      <div class="label"><span>여행 기간</span><span class="val" id="nightsVal">4박 5일</span></div>
+      <input type="range" id="nights" min="1" max="29" step="1" value="4" aria-label="숙박 일수">
+      <div class="range-ends"><span>1박 2일</span><span>29박 30일</span></div>
+    </div>
+
+    <div class="field">
+      <div class="label"><span>참여 인원</span><span class="val" id="paxVal">2명</span></div>
+      <input type="range" id="pax" min="1" max="10" step="1" value="2" aria-label="참여 인원">
+      <div class="range-ends"><span>1명</span><span>10명</span></div>
+      <p class="hint">숙박은 2명당 1room, 포켓와이파이는 3명당 1대로 나눠 계산해요.</p>
+    </div>
+
+    <div class="field">
+      <div class="label"><span>모임통장</span></div>
+      <div class="seg" role="group" aria-label="모임통장 여부">
+        <button type="button" id="acctNo" aria-pressed="true">없어요</button>
+        <button type="button" id="acctYes" aria-pressed="false">있어요</button>
       </div>
-
-      <div class="field">
-        <div class="label"><span>얼마나?</span><span class="val" id="nightsVal">4박 5일</span></div>
-        <input type="range" id="nights" min="1" max="29" step="1" value="4" aria-label="숙박 일수">
-        <div class="range-ends"><span>1박 2일</span><span>29박 30일</span></div>
-      </div>
-
-      <div class="field">
-        <div class="label"><span>몇 명이서? <span style="letter-spacing:0">(1인 기준 견적)</span></span></div>
-        <div class="seg" role="group" aria-label="인원">
-          <button type="button" data-pax="1" aria-pressed="true">혼자</button>
-          <button type="button" data-pax="2" aria-pressed="false">둘이서</button>
-          <button type="button" data-pax="4" aria-pressed="false">넷이서</button>
+      <div class="acct-extra hidden" id="acctExtra">
+        <div>
+          <div class="label" style="margin-top:8px"><span>달에 얼마씩? (전체)</span></div>
+          <input type="number" id="acctMonthly" min="1" step="1" value="30" aria-label="월 저축액(만원)">
+          <p class="hint">만원 단위 · 모임 전체 기준</p>
+        </div>
+        <div>
+          <div class="label" style="margin-top:8px"><span>지금 얼마 있어요?</span></div>
+          <input type="number" id="acctBalance" min="0" step="1" value="0" aria-label="현재 잔액(만원)">
+          <p class="hint">만원 단위</p>
         </div>
       </div>
+    </div>
 
-      <div class="field">
-        <div class="label"><span>여행 바이브는?</span></div>
-        <div class="vibes" role="group" aria-label="여행 스타일">
-          <button type="button" data-vibe="budget" aria-pressed="false">
-            <span><span class="vt">알뜰 백패커</span><br><span class="vd">게하·호스텔, 로컬 맛집, 뚜벅이 위주</span></span>
-            <span class="tick">SAVE</span>
-          </button>
-          <button type="button" data-vibe="normal" aria-pressed="true">
-            <span><span class="vt">편안한 여행자</span><br><span class="vd">3성급 호텔, 하루 한 끼는 제대로, 필수 코스는 다</span></span>
-            <span class="tick">NORMAL</span>
-          </button>
-          <button type="button" data-vibe="flex" aria-pressed="false">
-            <span><span class="vt">풀 플렉스</span><br><span class="vd">4~5성급, 파인다이닝, 택시·투어 아낌없이</span></span>
-            <span class="tick">FLEX</span>
-          </button>
-        </div>
+    <div class="btnrow">
+      <button class="btn primary" id="go2">정하기 →</button>
+    </div>
+  </section>
+
+  <!-- ================= STEP 2 ================= -->
+  <section id="page2" class="hidden" aria-label="경비 항목 선택">
+    <div class="items" id="items"></div>
+    <div class="subbar">
+      <span>지금까지 1인 예상 경비 <span style="color:var(--ink-soft);font-size:12px">(비상금 15% 포함)</span></span>
+      <b class="mono" id="liveTotal">—</b>
+    </div>
+    <div class="btnrow">
+      <button class="btn ghost" id="back1">← 조건</button>
+      <button class="btn primary" id="go3">견적 뽑기 →</button>
+    </div>
+  </section>
+
+  <!-- ================= STEP 3 ================= -->
+  <section id="page3" class="hidden" aria-label="결과">
+    <article class="ticket">
+      <div class="t-head"><span class="brand">Vibe Travel</span><span>Budget Boarding Pass</span><span class="mono" id="passNo">VT-0001</span></div>
+      <div class="t-route">
+        <div class="code mono">ICN<small>인천</small></div>
+        <div class="path"><span class="ln"></span><span>✈</span><span class="ln"></span></div>
+        <div class="code mono" style="text-align:right" id="destCode">TYO<small id="destName">도쿄</small></div>
       </div>
-    </section>
+      <div class="t-meta">
+        <span>출발<b id="mWhen">—</b></span>
+        <span>기간<b id="mDur">—</b></span>
+        <span>인원<b id="mPax">—</b></span>
+        <span>1인 총액<b id="mPP">—</b></span>
+      </div>
+      <div class="t-total">
+        <span class="cap">Total for the crew · 모임 전체</span>
+        <p class="big mono" id="total">—</p>
+        <p class="perday" id="ppLine">—</p>
+      </div>
+      <p class="peaknote hidden" id="peakNote">⚠ 성수기 출발 — 항공·숙박 값이 올라간 기준이에요</p>
+      <div class="t-break" id="breakdown"></div>
+    </article>
 
-    <section aria-label="견적 결과">
-      <article class="ticket" id="ticket">
-        <div class="t-head"><span class="brand">Vibe Travel</span><span>Budget Boarding Pass</span><span class="mono" id="passNo">VT-0001</span></div>
-        <div class="stamp" id="stamp">VIBE<br>CHECKED</div>
-        <div class="t-route">
-          <div class="code mono">ICN<small>인천</small></div>
-          <div class="path"><span class="ln"></span><span class="plane">✈</span><span class="ln"></span></div>
-          <div class="code mono" style="text-align:right" id="destCode">TYO<small id="destName">도쿄</small></div>
-        </div>
-        <div class="t-meta">
-          <span>기간<b id="mDur">4박 5일</b></span>
-          <span>스타일<b id="mVibe">편안한 여행자</b></span>
-          <span>인원<b id="mPax">1인</b></span>
-          <span>기준<b>1인 · 왕복</b></span>
-        </div>
-        <div class="t-total">
-          <span class="cap">Estimated Total · 대충 이 정도</span>
-          <p class="big mono" id="total">128<span class="unit">만원</span> ~ 173<span class="unit">만원</span></p>
-          <p class="perday" id="perday">하루 평균 약 <b>26만원</b> 꼴이에요 (항공권 제외)</p>
-        </div>
-        <div class="t-break" id="breakdown"></div>
-        <div class="t-vibe"><span class="vc">Vibe Check</span><span id="vibeMsg"></span></div>
-      </article>
-      <p class="note">* 성수기·환율·예약 시점에 따라 달라지는 <em>느낌적 추정치</em>입니다. 항공은 인천 출발 왕복 평균가,
-      식비는 현지 평균 외식 물가, 액티비티는 필수 관광·가이드 투어 기준. 2인 이상은 숙박비를 나눠 1인 부담이 줄어듭니다.</p>
-    </section>
-  </div>
+    <div class="plan" id="plan"></div>
+
+    <div class="btnrow">
+      <button class="btn ghost" id="back2">← 항목</button>
+      <button class="btn" id="restart">처음부터 다시</button>
+    </div>
+    <p class="note">* 성수기·환율·예약 시점에 따라 달라지는 <em>느낌적 추정치</em>입니다. 항공은 인천 출발 왕복 평균,
+    식비는 현지 평균 외식 물가, 입장료·투어는 하루 1곳 기준, 비상금은 소계의 15%.</p>
+  </section>
 
   <footer><span>바이브 트래블 — 꿈꾸던 여행에 가격표 달아드립니다</span><span>ICN 출발 기준 · 단위: 만원</span></footer>
 </div>
 
 <script>
-// [항공왕복, 숙박/박, 식비/일, 교통/일, 액티비티/일] 단위: 만원 (보통 스타일 기준)
+// f:왕복항공(이코노미) s:숙박1박(room·중) e:식비/일(중) t:대중교통패스/일 a:볼거리 기준값
+// v:비자·수수료 w:포켓와이파이/일(1대) i:여행자보험/일 pk:성수기(월)  — 단위: 만원
 const DESTS = [
-  {g:"일본", n:"도쿄", c:"TYO", f:35, s:12, e:6,   t:2,   a:3},
-  {g:"일본", n:"오사카", c:"OSA", f:30, s:10, e:6,  t:1.8, a:3},
-  {g:"일본", n:"후쿠오카", c:"FUK", f:25, s:9, e:5.5,t:1.5, a:2.5},
-  {g:"동남아", n:"방콕", c:"BKK", f:45, s:6, e:3.5, t:1.2, a:3},
-  {g:"동남아", n:"다낭", c:"DAD", f:35, s:6, e:3,   t:1.2, a:2.5},
-  {g:"동남아", n:"발리", c:"DPS", f:70, s:7, e:3.5, t:1.5, a:4},
-  {g:"동남아", n:"세부", c:"CEB", f:40, s:6, e:3.5, t:1.2, a:4},
-  {g:"동남아", n:"치앙마이", c:"CNX", f:55, s:5, e:3, t:1,  a:3},
-  {g:"동남아", n:"싱가포르", c:"SIN", f:55, s:15, e:7,t:1.5, a:4},
-  {g:"아시아", n:"타이베이", c:"TPE", f:30, s:8, e:4, t:1.2, a:2.5},
-  {g:"아시아", n:"홍콩", c:"HKG", f:35, s:14, e:7,  t:1.5, a:3},
-  {g:"아시아", n:"상하이", c:"SHA", f:35, s:9, e:5,  t:1.2, a:2.5},
-  {g:"아시아", n:"울란바토르", c:"UBN", f:60, s:6, e:4,t:2,  a:6},
-  {g:"휴양", n:"괌", c:"GUM", f:45, s:15, e:8, t:2.5, a:4},
-  {g:"휴양", n:"사이판", c:"SPN", f:45, s:13, e:7, t:2.5, a:4},
-  {g:"휴양", n:"하와이", c:"HNL", f:110, s:22, e:10, t:3, a:6},
-  {g:"유럽", n:"파리", c:"PAR", f:130, s:18, e:9, t:2.5, a:4},
-  {g:"유럽", n:"런던", c:"LON", f:130, s:20, e:9, t:3,  a:4},
-  {g:"유럽", n:"로마", c:"ROM", f:120, s:14, e:8, t:2,  a:4},
-  {g:"유럽", n:"바르셀로나", c:"BCN", f:125, s:14, e:7,t:2, a:3.5},
-  {g:"유럽", n:"프라하", c:"PRG", f:115, s:10, e:6, t:1.5,a:3},
-  {g:"유럽", n:"취리히", c:"ZRH", f:130, s:22, e:12,t:4,  a:6},
-  {g:"유럽", n:"이스탄불", c:"IST", f:110, s:8, e:5, t:1.5,a:3.5},
-  {g:"미주·대양주", n:"뉴욕", c:"NYC", f:150, s:25, e:11, t:3, a:5},
-  {g:"미주·대양주", n:"LA", c:"LAX", f:130, s:20, e:10, t:4, a:4.5},
-  {g:"미주·대양주", n:"시드니", c:"SYD", f:110, s:15, e:8, t:2.5, a:4.5},
-  {g:"국내", n:"제주", c:"CJU", f:8, s:8, e:6, t:3, a:3},
+  {g:"일본", n:"도쿄", c:"TYO", f:35, s:12, e:6, t:1.1, a:3, v:0, w:.4, i:.3, pk:[3,4,7,8,12]},
+  {g:"일본", n:"오사카", c:"OSA", f:30, s:10, e:6, t:1, a:3, v:0, w:.4, i:.3, pk:[3,4,7,8,12]},
+  {g:"일본", n:"후쿠오카", c:"FUK", f:25, s:9, e:5.5, t:.9, a:2.5, v:0, w:.4, i:.3, pk:[3,4,7,8,12]},
+  {g:"동남아", n:"방콕", c:"BKK", f:45, s:6, e:3.5, t:.7, a:3, v:0, w:.4, i:.35, pk:[1,2,7,8,12]},
+  {g:"동남아", n:"다낭", c:"DAD", f:35, s:6, e:3, t:.7, a:2.5, v:0, w:.4, i:.35, pk:[1,2,7,8,12]},
+  {g:"동남아", n:"발리", c:"DPS", f:70, s:7, e:3.5, t:.9, a:4, v:4.3, w:.4, i:.35, pk:[1,7,8,12]},
+  {g:"동남아", n:"세부", c:"CEB", f:40, s:6, e:3.5, t:.7, a:4, v:0, w:.4, i:.35, pk:[1,2,7,8,12]},
+  {g:"동남아", n:"치앙마이", c:"CNX", f:55, s:5, e:3, t:.6, a:3, v:0, w:.4, i:.35, pk:[1,2,11,12]},
+  {g:"동남아", n:"싱가포르", c:"SIN", f:55, s:15, e:7, t:1, a:4, v:0, w:.4, i:.35, pk:[6,7,8,12]},
+  {g:"아시아", n:"타이베이", c:"TPE", f:30, s:8, e:4, t:.8, a:2.5, v:0, w:.4, i:.3, pk:[7,8,12]},
+  {g:"아시아", n:"홍콩", c:"HKG", f:35, s:14, e:7, t:1, a:3, v:0, w:.4, i:.3, pk:[7,8,12]},
+  {g:"아시아", n:"상하이", c:"SHA", f:35, s:9, e:5, t:.8, a:2.5, v:0, w:.5, i:.3, pk:[7,8,10]},
+  {g:"아시아", n:"울란바토르", c:"UBN", f:60, s:6, e:4, t:1.2, a:6, v:0, w:.5, i:.4, pk:[6,7,8]},
+  {g:"휴양", n:"괌", c:"GUM", f:45, s:15, e:8, t:1.8, a:4, v:0, w:.6, i:.4, pk:[1,7,8,12]},
+  {g:"휴양", n:"사이판", c:"SPN", f:45, s:13, e:7, t:1.8, a:4, v:0, w:.6, i:.4, pk:[1,7,8,12]},
+  {g:"휴양", n:"하와이", c:"HNL", f:110, s:22, e:10, t:2, a:6, v:5.5, w:.8, i:.6, pk:[1,6,7,8,12]},
+  {g:"유럽", n:"파리", c:"PAR", f:130, s:18, e:9, t:1.4, a:4, v:1, w:.7, i:.5, pk:[6,7,8,12]},
+  {g:"유럽", n:"런던", c:"LON", f:130, s:20, e:9, t:1.6, a:4, v:1.5, w:.7, i:.5, pk:[6,7,8,12]},
+  {g:"유럽", n:"로마", c:"ROM", f:120, s:14, e:8, t:1.2, a:4, v:1, w:.7, i:.5, pk:[5,6,7,8,12]},
+  {g:"유럽", n:"바르셀로나", c:"BCN", f:125, s:14, e:7, t:1.2, a:3.5, v:1, w:.7, i:.5, pk:[6,7,8]},
+  {g:"유럽", n:"프라하", c:"PRG", f:115, s:10, e:6, t:.9, a:3, v:1, w:.7, i:.5, pk:[6,7,8,12]},
+  {g:"유럽", n:"취리히", c:"ZRH", f:130, s:22, e:12, t:2.2, a:6, v:1, w:.7, i:.5, pk:[6,7,8,12]},
+  {g:"유럽", n:"이스탄불", c:"IST", f:110, s:8, e:5, t:.8, a:3.5, v:0, w:.6, i:.5, pk:[5,6,9,10]},
+  {g:"미주·대양주", n:"뉴욕", c:"NYC", f:150, s:25, e:11, t:1.7, a:5, v:5.5, w:.8, i:.6, pk:[6,7,8,12]},
+  {g:"미주·대양주", n:"LA", c:"LAX", f:130, s:20, e:10, t:1.5, a:4.5, v:5.5, w:.8, i:.6, pk:[6,7,8,12]},
+  {g:"미주·대양주", n:"시드니", c:"SYD", f:110, s:15, e:8, t:1.6, a:4.5, v:1.8, w:.7, i:.5, pk:[1,2,12]},
+  {g:"국내", n:"제주", c:"CJU", f:8, s:8, e:6, t:2, a:3, v:0, w:0, i:.1, pk:[7,8,10]},
 ];
-const VIBE = {
-  budget:{name:"알뜰 백패커", f:.85, s:.5, e:.6, t:.75, a:.5},
-  normal:{name:"편안한 여행자", f:1, s:1, e:1, t:1, a:1},
-  flex:{name:"풀 플렉스", f:1.55, s:2.1, e:1.9, t:1.6, a:1.8},
-};
-const CATS = [["flight","항공권","r-flight"],["stay","숙박","r-stay"],["food","식비","r-food"],["move","교통","r-move"],["play","액티비티","r-play"]];
+const PASSPORT_NEW = 5.3; // 10년 복수여권 발급비
+const PEAK = {f:1.35, s:1.25};
 
-let state = {dest:0, nights:4, pax:1, vibe:"normal"};
+let S = {
+  dest:0, ym:null, nights:4, pax:2,
+  acct:false, acctMonthly:30, acctBalance:0,
+  flight:1, stay:1, food:1, transit:0, passport:0, tour:true,
+};
 
 const $ = id => document.getElementById(id);
+
+/* ---------- helpers ---------- */
+function fmtM(x){
+  if(x >= 10) return Math.round(x).toLocaleString("ko-KR") + "만원";
+  if(x >= 1) return (Math.round(x*10)/10).toLocaleString("ko-KR") + "만원";
+  if(x <= 0) return "0원";
+  return Math.round(x*10000).toLocaleString("ko-KR") + "원";
+}
+function josa(word, withB, without){
+  const ch = word.charCodeAt(word.length-1);
+  if(ch < 0xAC00 || ch > 0xD7A3) return without;
+  return (ch-0xAC00)%28>0 ? withB : without;
+}
+function monthsLeft(){
+  const now = new Date();
+  const diff = (S.ym.y - now.getFullYear())*12 + (S.ym.m - (now.getMonth()+1));
+  return Math.max(0, diff);
+}
+function isPeak(){ return DESTS[S.dest].pk.includes(S.ym.m); }
+
+/* ---------- pricing ---------- */
+function prices(){
+  const d = DESTS[S.dest];
+  const pf = isPeak() ? PEAK.f : 1, ps = isPeak() ? PEAK.s : 1;
+  return {
+    flight: [d.f*.6*pf, d.f*pf, d.f*3.3*pf],          // 땡처리/이코노미/비즈니스 (왕복)
+    stayN:  [d.s*.5*ps, d.s*ps, d.s*2.2*ps],          // room/박
+    foodD:  [d.e*.6, d.e, d.e*1.9],                   // 1인/일
+    transD: [d.t, d.t*3.5, (d.t + d.t*3.5)/2],        // 1인/일: 패스/택시/반반
+    entryD: d.a*.6,                                   // 1인/일
+    tourD:  d.a*1.5,                                  // 1인/일
+    visa: d.v, wifiD: d.w, insD: d.i,
+  };
+}
+function calc(){
+  const p = prices();
+  const n = S.nights, days = n+1, pax = S.pax;
+  const rooms = Math.ceil(pax/2), devices = Math.ceil(pax/3);
+  const pp = {
+    flight: p.flight[S.flight],
+    stay:   p.stayN[S.stay]*rooms*n/pax,
+    trans:  p.transD[S.transit]*days,
+    visa:   p.visa + (S.passport===1 ? PASSPORT_NEW : 0),
+    food:   p.foodD[S.food]*days,
+    entry:  p.entryD*days,
+    tour:   S.tour ? p.tourD*days : 0,
+    ins:    p.insD*days,
+    wifi:   p.wifiD*days*devices/pax,
+  };
+  const sub = Object.values(pp).reduce((a,b)=>a+b,0);
+  pp.emergency = sub*.15;
+  const totalPP = sub*1.15;
+  return {pp, sub, totalPP, totalGroup: totalPP*pax};
+}
+
+/* ---------- step 1 ---------- */
 const sel = $("dest");
-let lastG = null;
-let og = null;
+let lastG=null, og=null;
 DESTS.forEach((d,i)=>{
   if(d.g!==lastG){ og=document.createElement("optgroup"); og.label=d.g; sel.appendChild(og); lastG=d.g; }
   const o=document.createElement("option"); o.value=i; o.textContent=`${d.n} (${d.c})`; og.appendChild(o);
 });
+(function initYM(){
+  const now = new Date(); now.setMonth(now.getMonth()+3);
+  const v = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}`;
+  const el = $("ym"); el.value = v;
+  const min = new Date();
+  el.min = `${min.getFullYear()}-${String(min.getMonth()+1).padStart(2,"0")}`;
+  S.ym = {y:now.getFullYear(), m:now.getMonth()+1};
+})();
+function seasonUpdate(){
+  const b = $("seasonBadge");
+  b.textContent = isPeak() ? "🔥 성수기" : "🍃 비수기·평시";
+  b.style.color = isPeak() ? "var(--warn)" : "var(--good)";
+  const ml = monthsLeft();
+  $("ymHint").textContent = ml===0 ? "이번 달 출발이에요!" : `출발까지 약 ${ml}개월 남았어요.`;
+}
+sel.addEventListener("change", e=>{ S.dest=+e.target.value; seasonUpdate(); });
+$("ym").addEventListener("change", e=>{
+  const [y,m] = e.target.value.split("-").map(Number);
+  if(y){ S.ym={y,m}; seasonUpdate(); }
+});
+$("nights").addEventListener("input", e=>{
+  S.nights=+e.target.value;
+  $("nightsVal").textContent=`${S.nights}박 ${S.nights+1}일`;
+});
+$("pax").addEventListener("input", e=>{
+  S.pax=+e.target.value;
+  $("paxVal").textContent=`${S.pax}명`;
+});
+$("acctNo").addEventListener("click", ()=>{ S.acct=false; acctUI(); });
+$("acctYes").addEventListener("click", ()=>{ S.acct=true; acctUI(); });
+function acctUI(){
+  $("acctNo").setAttribute("aria-pressed", !S.acct);
+  $("acctYes").setAttribute("aria-pressed", S.acct);
+  $("acctExtra").classList.toggle("hidden", !S.acct);
+}
+$("acctMonthly").addEventListener("input", e=>{ S.acctMonthly=Math.max(1,+e.target.value||1); });
+$("acctBalance").addEventListener("input", e=>{ S.acctBalance=Math.max(0,+e.target.value||0); });
+seasonUpdate();
 
-function fmt(x){ return Math.round(x).toLocaleString("ko-KR"); }
-function nice(x){ // 느낌적 반올림: 5만원 단위
-  return x < 50 ? Math.round(x) : Math.round(x/5)*5;
+/* ---------- navigation ---------- */
+function showPage(k){
+  $("page1").classList.toggle("hidden", k!==1);
+  $("page2").classList.toggle("hidden", k!==2);
+  $("page3").classList.toggle("hidden", k!==3);
+  [["st1",1],["st2",2],["st3",3]].forEach(([id,i])=>{
+    const el=$(id);
+    el.className = i===k ? "on" : (i<k ? "done" : "");
+  });
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+$("go2").addEventListener("click", ()=>{ buildItems(); showPage(2); });
+$("back1").addEventListener("click", ()=>showPage(1));
+$("go3").addEventListener("click", ()=>{ renderResult(); showPage(3); });
+$("back2").addEventListener("click", ()=>showPage(2));
+$("restart").addEventListener("click", ()=>showPage(1));
+
+/* ---------- step 2 ---------- */
+function optBtns(list, cur, onPick){
+  const div=document.createElement("div"); div.className="opts";
+  list.forEach((o,i)=>{
+    const b=document.createElement("button"); b.type="button";
+    b.innerHTML=`<span class="on1">${o.t}</span><span class="on2 mono">${o.p}</span>`;
+    b.setAttribute("aria-pressed", i===cur ? "true":"false");
+    b.addEventListener("click", ()=>{
+      onPick(i);
+      [...div.children].forEach((x,j)=>x.setAttribute("aria-pressed", j===onPickCur() ? "true":"false"));
+      liveTotal();
+    });
+    div.appendChild(b);
+  });
+  let onPickCur = ()=>cur;
+  return {el:div, setCur:(fn)=>{onPickCur=fn}};
+}
+function card(no, title, desc, bodyEl){
+  const it=document.createElement("div"); it.className="item";
+  it.innerHTML=`<div class="ihead"><h3>${title}</h3><span class="no">ITEM ${no}</span></div><p class="idesc">${desc}</p>`;
+  it.appendChild(bodyEl);
+  return it;
+}
+function fixedRow(label, amt){
+  const div=document.createElement("div"); div.className="fixedamt";
+  div.innerHTML=`<span>${label}</span><b class="mono">${amt}</b>`;
+  return div;
+}
+function buildItems(){
+  const p = prices(), d = DESTS[S.dest];
+  const n=S.nights, days=n+1;
+  const box = $("items"); box.innerHTML="";
+
+  // 1 항공
+  { const o=optBtns(
+      [{t:"땡처리 특가",p:fmtM(p.flight[0])},{t:"이코노미 평균",p:fmtM(p.flight[1])},{t:"비즈니스",p:fmtM(p.flight[2])}],
+      S.flight, i=>{S.flight=i});
+    o.setCur(()=>S.flight);
+    box.appendChild(card("01","왕복 항공편",`ICN ↔ ${d.c} 왕복 · 1인${isPeak()?" · 성수기 반영":""}`,o.el)); }
+
+  // 2 숙박
+  { const o=optBtns(
+      [{t:"하 · 게하/호스텔",p:fmtM(p.stayN[0])+"/박"},{t:"중 · 3성 호텔",p:fmtM(p.stayN[1])+"/박"},{t:"상 · 4~5성",p:fmtM(p.stayN[2])+"/박"}],
+      S.stay, i=>{S.stay=i});
+    o.setCur(()=>S.stay);
+    box.appendChild(card("02","숙박비",`room 기준 ${n}박 · ${Math.ceil(S.pax/2)}room으로 나눠 계산${isPeak()?" · 성수기 반영":""}`,o.el)); }
+
+  // 3 교통
+  { const o=optBtns(
+      [{t:"대중교통 (1일 무제한권)",p:fmtM(p.transD[0])+"/일"},{t:"개인택시",p:fmtM(p.transD[1])+"/일"},{t:"반반",p:fmtM(p.transD[2])+"/일"}],
+      S.transit, i=>{S.transit=i});
+    o.setCur(()=>S.transit);
+    box.appendChild(card("03","대중교통 및 패스",`1인 기준 · ${days}일`,o.el)); }
+
+  // 4 여권/비자
+  { const visaTxt = p.visa>0 ? `비자·수수료 ${fmtM(p.visa)}` : "비자 무료 (무비자/면제)";
+    const o=optBtns(
+      [{t:"여권 있어요",p:p.visa>0?fmtM(p.visa):"0원"},{t:"여권 새로 발급",p:fmtM(p.visa+PASSPORT_NEW)}],
+      S.passport, i=>{S.passport=i});
+    o.setCur(()=>S.passport);
+    box.appendChild(card("04","여권 / 비자",`${d.n} 기준 · ${visaTxt} · 신규 여권 ${fmtM(PASSPORT_NEW)}`,o.el)); }
+
+  // 5 식비
+  { const o=optBtns(
+      [{t:"하 · 로컬/길거리",p:fmtM(p.foodD[0])+"/일"},{t:"중 · 평균 외식",p:fmtM(p.foodD[1])+"/일"},{t:"상 · 미식 투어",p:fmtM(p.foodD[2])+"/일"}],
+      S.food, i=>{S.food=i});
+    o.setCur(()=>S.food);
+    box.appendChild(card("05","식비",`1인 기준 · ${days}일 · 현지 평균 외식 물가`,o.el)); }
+
+  // 6 입장료
+  box.appendChild(card("06","관광 입장료",`대표 관광지 하루 1곳 기준 · ${days}일`,
+    fixedRow(`${fmtM(p.entryD)}/일 × ${days}일`, fmtM(p.entryD*days))));
+
+  // 7 투어
+  { const o=optBtns(
+      [{t:"포함할래요",p:fmtM(p.tourD)+"/일"},{t:"원하지 않아요",p:"제외"}],
+      S.tour?0:1, i=>{S.tour = i===0});
+    o.setCur(()=>S.tour?0:1);
+    box.appendChild(card("07","투어 및 체험",`대표 투어·액티비티 하루 1개 기준`,o.el)); }
+
+  // 8 보험
+  box.appendChild(card("08","여행자 보험",`1인 기준 · ${days}일`,
+    fixedRow(`${fmtM(p.insD)}/일 × ${days}일`, fmtM(p.insD*days))));
+
+  // 9 통신
+  box.appendChild(card("09","통신비",
+    S.pax>1?`포켓와이파이 ${Math.ceil(S.pax/3)}대 (3명당 1대 공유)`:`포켓와이파이 1대`,
+    fixedRow(p.wifiD>0?`${fmtM(p.wifiD)}/일 × ${days}일 × ${Math.ceil(S.pax/3)}대`:"국내라 필요 없어요",
+      fmtM(p.wifiD*days*Math.ceil(S.pax/3)/S.pax)+" /1인")));
+
+  // 10 비상금
+  box.appendChild(card("10","비상금","돌발 상황 대비 · 소계의 15%를 자동으로 더해요",
+    fixedRow("소계 × 15%", "자동 합산")));
+
+  liveTotal();
+}
+function liveTotal(){
+  $("liveTotal").textContent = fmtM(calc().totalPP);
 }
 
-function calc(){
-  const d = DESTS[state.dest], v = VIBE[state.vibe], n = state.nights, days = n+1;
-  // 인원이 늘면 숙박은 나눠서, 교통·액티비티도 살짝 절약
-  const stayShare = state.pax===1 ? 1 : state.pax===2 ? .6 : .45;
-  const parts = {
-    flight: d.f*v.f,
-    stay:   d.s*v.s*n*stayShare,
-    food:   d.e*v.e*days,
-    move:   d.t*v.t*days*(state.pax>=4?.8:1),
-    play:   d.a*v.a*days,
-  };
-  const total = Object.values(parts).reduce((a,b)=>a+b,0);
-  return {parts, total};
-}
-
-function josa(word, withBatchim, without){
-  const ch = word.charCodeAt(word.length-1);
-  if(ch < 0xAC00 || ch > 0xD7A3) return without;
-  return (ch - 0xAC00) % 28 > 0 ? withBatchim : without;
-}
-function vibeMsg(total, d, v){
-  const won = nice(total*1.0);
-  if(state.vibe==="budget")
-    return `${d.n}에서 ${won}만원이면 충분히 굴러가요. 아낀 만큼 하루 더 있다 오는 것도 방법!`;
-  if(state.vibe==="flex")
-    return `${d.n}에서 제대로 플렉스하는 가격. 이 정도면 눈치 안 보고 마음껏 누리다 옵니다.`;
-  if(total < 80)  return `이 정도면 월급 한 번 참으면 갑니다. ${d.n}, 생각보다 가까워요.`;
-  if(total < 200) return `적금 두세 달이면 닿는 거리. ${d.n}행, 막연한 꿈은 아니었네요.`;
-  return `큰 마음 먹어야 하는 여행. 대신 ${d.n}${josa(d.n,"은","는")} 그만한 값을 하는 곳이죠. 미리 항공권 특가를 노려보세요.`;
-}
-
-function render(){
-  const d = DESTS[state.dest], v = VIBE[state.vibe];
-  const {parts, total} = calc();
-  const lo = nice(total*.85), hi = nice(total*1.15);
+/* ---------- step 3 ---------- */
+const ROWS = [
+  ["flight","항공권","var(--bar-flight)"],
+  ["stay","숙박","var(--bar-stay)"],
+  ["trans","교통","var(--bar-move)"],
+  ["visa","여권·비자","var(--bar-etc)"],
+  ["food","식비","var(--bar-food)"],
+  ["entry","입장료","var(--bar-play)"],
+  ["tour","투어·체험","var(--bar-play)"],
+  ["ins","보험","var(--bar-etc)"],
+  ["wifi","통신","var(--bar-etc)"],
+  ["emergency","비상금 15%","var(--bar-etc)"],
+];
+function renderResult(){
+  const d = DESTS[S.dest];
+  const {pp, totalPP, totalGroup} = calc();
+  const ml = monthsLeft();
 
   $("destCode").childNodes[0].textContent = d.c;
   $("destName").textContent = d.n;
-  $("mDur").textContent = `${state.nights}박 ${state.nights+1}일`;
-  $("mVibe").textContent = v.name;
-  $("mPax").textContent = `${state.pax}인`;
-  $("nightsVal").textContent = `${state.nights}박 ${state.nights+1}일`;
-  $("passNo").textContent = `VT-${String(state.dest+1).padStart(2,"0")}${String(state.nights).padStart(2,"0")}${state.pax}`;
-  $("total").innerHTML = `${fmt(lo)}<span class="unit">만원</span> ~ ${fmt(hi)}<span class="unit">만원</span>`;
-  $("perday").innerHTML = `하루 평균 약 <b>${fmt((total-parts.flight)/(state.nights+1))}만원</b> 꼴이에요 (항공권 제외)`;
+  $("mWhen").textContent = `${S.ym.y}년 ${S.ym.m}월`;
+  $("mDur").textContent = `${S.nights}박 ${S.nights+1}일`;
+  $("mPax").textContent = `${S.pax}명`;
+  $("mPP").textContent = fmtM(totalPP);
+  $("passNo").textContent = `VT-${String(S.dest+1).padStart(2,"0")}${String(S.nights).padStart(2,"0")}${S.pax}`;
+  $("total").innerHTML = `${Math.round(totalGroup).toLocaleString("ko-KR")}<span class="unit">만원</span>`;
+  $("ppLine").innerHTML = `1인 <b>${fmtM(totalPP)}</b> × ${S.pax}명 · 하루 평균 <b>${fmtM((totalPP-pp.flight)/(S.nights+1))}</b>/1인 (항공 제외)`;
+  $("peakNote").classList.toggle("hidden", !isPeak());
 
-  const bd = $("breakdown");
-  bd.innerHTML = "";
-  const max = Math.max(...Object.values(parts));
-  CATS.forEach(([k,label,cls])=>{
-    const row=document.createElement("div");
-    row.className=`row ${cls}`;
-    row.innerHTML=`<span class="k">${label}</span><span class="bar"><i style="width:0%"></i></span><span class="amt mono">${fmt(parts[k])}만원</span>`;
+  const bd = $("breakdown"); bd.innerHTML="";
+  const max = Math.max(...ROWS.map(([k])=>pp[k]));
+  ROWS.forEach(([k,label,color])=>{
+    if(k==="tour" && !S.tour) return;
+    const row=document.createElement("div"); row.className="row";
+    row.innerHTML=`<span class="k">${label}</span><span class="bar"><i style="width:0%;background:${color}"></i></span><span class="amt mono">${fmtM(pp[k])}</span>`;
     bd.appendChild(row);
     requestAnimationFrame(()=>requestAnimationFrame(()=>{
-      row.querySelector("i").style.width = (parts[k]/max*100).toFixed(1)+"%";
+      row.querySelector("i").style.width=(pp[k]/max*100).toFixed(1)+"%";
     }));
   });
 
-  $("vibeMsg").textContent = vibeMsg(total, d, v);
+  renderPlan(totalPP, totalGroup, ml, d);
 }
-
-sel.addEventListener("change", e=>{ state.dest=+e.target.value; render(); });
-$("nights").addEventListener("input", e=>{ state.nights=+e.target.value; render(); });
-document.querySelectorAll("[data-pax]").forEach(b=>b.addEventListener("click", ()=>{
-  state.pax=+b.dataset.pax;
-  document.querySelectorAll("[data-pax]").forEach(x=>x.setAttribute("aria-pressed", x===b ? "true":"false"));
-  render();
-}));
-document.querySelectorAll("[data-vibe]").forEach(b=>b.addEventListener("click", ()=>{
-  state.vibe=b.dataset.vibe;
-  document.querySelectorAll("[data-vibe]").forEach(x=>x.setAttribute("aria-pressed", x===b ? "true":"false"));
-  render();
-}));
-
-render();
+function renderPlan(totalPP, totalGroup, ml, d){
+  const el = $("plan");
+  if(!S.acct){
+    if(ml===0){
+      el.innerHTML = `<span class="cap2">Saving Plan</span><h3>모임통장 없이 — 이번 달 출발!</h3>
+        <p class="headline">1인 ${fmtM(totalPP)} 준비 완료면 OK</p>
+        <p class="sub">출발이 코앞이라 나눠 모을 시간이 없어요. 각자 ${fmtM(totalPP)}씩 준비되어 있는지 확인하세요.</p>`;
+      return;
+    }
+    const perMonth = totalPP/ml;
+    el.innerHTML = `<span class="cap2">Saving Plan</span><h3>모임통장 없이 각자 모은다면</h3>
+      <p class="headline">1인당 매달 ${fmtM(perMonth)}</p>
+      <p>출발(${S.ym.y}년 ${S.ym.m}월)까지 <b>${ml}개월</b> × ${S.pax}명 기준이에요.</p>
+      <p class="sub">${d.n}${josa(d.n,"이","가")} 아직 멀게 느껴진다면 — 커피 몇 잔, 배달 몇 번이면 좁혀지는 거리예요.</p>`;
+    return;
+  }
+  // 모임통장 있음
+  const M = S.acctMonthly, B = S.acctBalance;
+  const need = totalGroup - B;
+  if(need <= 0){
+    el.innerHTML = `<span class="cap2">Saving Plan</span><h3>모임통장 현황</h3>
+      <p class="headline ok">이미 준비 완료! 🎉</p>
+      <p>잔액 ${fmtM(B)} ≥ 총 경비 ${fmtM(totalGroup)} — <b>${fmtM(B-totalGroup)}</b> 여유까지 있어요.</p>
+      <div class="meter"><i style="width:100%"></i></div>
+      <p class="sub">지금 바로 항공권을 끊어도 됩니다.</p>`;
+    return;
+  }
+  const monthsNeeded = Math.ceil(need/M);
+  const pct = Math.min(100, B/totalGroup*100);
+  const atDeparture = B + M*ml;
+  const short = totalGroup - atDeparture;
+  let verdict;
+  if(ml===0){
+    verdict = `<p class="headline no">지금 ${fmtM(need)} 부족</p>
+      <p>이번 달 출발 기준, 모임통장에 <b>${fmtM(need)}</b>이 더 필요해요 (1인 ${fmtM(need/S.pax)}씩 채우면 해결).</p>`;
+  } else if(short <= 0){
+    verdict = `<p class="headline ok">출발 전에 충분히 모여요 ✓</p>
+      <p>매달 ${fmtM(M)}씩이면 <b>${monthsNeeded}개월</b> 뒤 목표 달성 — 출발(${ml}개월 후)보다 <b>${ml-monthsNeeded}개월 빨라요</b>.</p>`;
+  } else {
+    verdict = `<p class="headline no">이대로면 ${fmtM(short)} 부족</p>
+      <p>매달 ${fmtM(M)}씩 ${ml}개월 모으면 ${fmtM(atDeparture)} — 목표까지 <b>${fmtM(short)}</b> 모자라요.</p>
+      <p>월 저축을 <b>${fmtM(need/ml)}</b>으로 올리거나, 1인당 <b>${fmtM(short/S.pax)}</b>씩 더 보태면 맞출 수 있어요.</p>`;
+  }
+  el.innerHTML = `<span class="cap2">Saving Plan</span><h3>모임통장 시뮬레이션</h3>
+    ${verdict}
+    <div class="meter"><i style="width:${pct}%"></i></div>
+    <p class="sub">현재 ${fmtM(B)} / 목표 ${fmtM(totalGroup)} (${pct.toFixed(0)}%) · 앞으로 ${fmtM(need)} 더</p>`;
+}
 </script>
 
 </html>
